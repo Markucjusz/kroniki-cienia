@@ -1,21 +1,46 @@
-# ⚔️ Kroniki Cienia — Turowa Gra Przeglądarkowa RPG
+# ⚔️ Kroniki Cienia — turowa gra przeglądarkowa RPG
 
-Rozbudowana gra RPG napisana w czystym **HTML5**, **CSS3** oraz **JavaScript (ES6)** z grafiką wektorową **SVG** i syntezatorem dźwięku **Web Audio API**.
+Gra RPG w czystym HTML5, CSS3 i JavaScript ES6. Uruchom `index.html` lokalnie lub odwiedź [wersję online](https://markucjusz.github.io/kroniki-cienia/).
 
-## 📁 Struktura projektu
+## Pliki
 
-```text
-├── index.html      # Interfejs użytkownika (6 ekranów gry, panele, Księga)
-├── style.css       # Stylizacja, motywy lokacji, animacje i układ responsywny
-├── svg-assets.js   # Grafiki wektorowe klas, potworów, strażników i bossa
-├── sound.js        # Generator efektów dźwiękowych w czystym JS
-├── game.js         # Silnik gry: walka taktyczna, zdarzenia, rozwój i ekwipunek
-└── README.md       # Dokumentacja repozytorium
-```
+- `index.html` — interfejs gry.
+- `style.css` — wygląd, animacje i układ responsywny.
+- `svg-assets.js` — grafiki wektorowe klas, potworów i lokacji.
+- `sound.js` — efekty dźwiękowe Web Audio API.
+- `save-system.js` — walidacja, migracja i odzyskiwanie lokalnych zapisów.
+- `game.js` — walka, eksploracja, zadania, postęp i ekwipunek.
 
-## ✨ Główne mechaniki
+## Mechaniki
 
-- **Taktyczna walka turowa:** Akcja **Blok / Skupienie** (redukuje obrażenia o 60% i odnawia +8 MP), zapowiadane ataki specjalne przeciwników (potężne ciosy, wysysanie many, osłabienie), pancerz wrogów oraz magia przebijająca zbroję.
-- **Progresja krain i Strażnicy Przejść:** Odblokowywanie *Opuszczonych Kopalń* po pokonaniu *Króla Goblinów* oraz *Przeklętych Ruin* po pokonaniu *Upadłego Rycerza*, aż do finału na 6. poziomie.
-- **Rozwój postaci i nazwany rynsztunek:** Ręczne rozdawanie punktów atrybutów po awansie, ewolucja nazw broni i pancerza w kuźni oraz wymiana posiadanych amuletów.
-- **Interaktywne zdarzenia na szlaku i skróty klawiszowe (`1–5`, `Spacja`).**
+- Trzy klasy: Wojownik, Mag i Łowca Cieni; każda ma odrębną umiejętność.
+- Turowa walka z zapowiedziami ataków, blokiem, krytykami i efektami statusu.
+- Trzy krainy, strażnicy przejść, wydarzenia losowe oraz finałowy boss.
+- Rozwój atrybutów, kuźnia, amulety, mikstury, zadania, bestiariusz i osiągnięcia.
+- Automatyczny i ręczny zapis w `localStorage`.
+
+## Etap 1 — stabilność zapisu i odzyskiwanie
+
+Wersja 5.1 dodaje kontrolę poprawności zapisu, uzupełnianie brakujących pól w starszych zapisach oraz kopię zapasową przy usunięciu zapisu po porażce. Na ekranie porażki można wybrać **Odzyskaj ostatni zapis**; wczytany jest ostatni poprawny zapis (najczęściej ostatnia bezpieczna chwila przed walką), a nie stan z początku lub końca przegranej bitwy. Nieprawidłowy zapis jest zachowywany w osobnym kluczu przeglądarki, a nowa postać zastępuje kopię odzyskiwania.
+
+Zapis jest lokalny dla przeglądarki i urządzenia. Czyszczenie danych strony może go usunąć; eksport/import zapisu i synchronizacja między urządzeniami pozostają przyszłym zadaniem.
+
+## Plan dalszych etapów
+
+1. **Stabilność i UX (bieżący):** walidacja/migracja zapisów, odzyskiwanie po porażce, podstawowe usprawnienia dostępności.
+2. **Mechanika:** drzewka umiejętności, różnorodny ekwipunek, odporności przeciwników i bogatsze wydarzenia.
+3. **Kampania:** rozgałęzione wybory, reputacja, nowe misje i zakończenia.
+4. **Powtarzalność:** Nowa Gra+, wyzwania i dodatkowe warianty trudności.
+5. **Jakość techniczna:** dalszy podział silnika na moduły oraz testy regresji mechanik.
+
+## Test ręczny etapu 1
+
+1. Rozpocznij grę, wybierz klasę i ręcznie zapisz postać.
+2. Odśwież stronę i sprawdź, czy przycisk kontynuacji wczytuje postać.
+3. Rozpocznij walkę i doprowadź postać do porażki — ekran powinien oferować odzyskanie ostatniego zapisu.
+4. Wybierz odzyskiwanie i upewnij się, że wracasz do obozu z poprawnymi statystykami.
+5. Sprawdź także zapis w trybie prywatnym/nowym profilu, gdzie żaden zapis nie istnieje.
+
+## Uruchomienie
+
+Projekt nie wymaga procesu budowania ani zależności zewnętrznych. Otwórz `index.html` w nowoczesnej przeglądarce; dla spójnego działania można użyć lokalnego serwera statycznego.

@@ -1,0 +1,132 @@
+(() => {
+    "use strict";
+
+    const SAVE_KEY = "kroniki_cienia_v5_save";
+    const RECOVERY_KEY = "kroniki_cienia_recovery_v1";
+    const CORRUPT_KEY = "kroniki_cienia_corrupt_save_v1";
+    const SAVE_VERSION = 1;
+    const validClasses = new Set(["warrior", "mage", "rogue"]);
+    const storage = window.localStorage;
+    const originalGet = Storage.prototype.getItem;
+    const originalSet = Storage.prototype.setItem;
+    const originalRemove = Storage.prototype.removeItem;
+
+    function normalizeSave(value) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+        const classKey = validClasses.has(value.classKey)
+            ? value.classKey
+            : ({ Wojownik: "warrior", Mag: "mage", "Łowca Cieni": "rogue" })[value.className];
+        if (!classKey || !Number.isFinite(Number(value.lvl)) || Number(value.lvl) < 1) return null;
+
+        const defaults = {
+            warrior: { hp: 140, mp: 30, atk: 14, def: 4 },
+            mage: { hp: 90, mp: 85, atk: 11, def: 1 },
+            rogue: { hp: 110, mp: 50, atk: 13, def: 2 }
+        }[classKey];
+        const number = (key, fallback) => Number.isFinite(Number(value[key])) ? Number(value[key]) : fallback;
+        const maxHp = Math.max(1, number("maxHp", defaults.hp));
+        const maxMp = Math.max(0, number("maxMp", defaults.mp));
+        const normalized = {
+            ...value,
+            saveVersion: SAVE_VERSION,
+            classKey,
+            className: value.className || ({ warrior: "Wojownik", mage: "Mag", rogue: "Łowca Cieni" })[classKey],
+            lvl: Math.max(1, number("lvl", 1)),
+            xp: Math.max(0, number("xp", 0)),
+            xpNext: Math.max(1, number("xpNext", 100)),
+            maxHp,
+            hp: Math.max(0, Math.min(maxHp, number("hp", maxHp))),
+            maxMp,
+            mp: Math.max(0, Math.min(maxMp, number("mp", maxMp))),
+            atk: number("atk", defaults.atk),
+            def: number("def", defaults.def),
+            statPoints: Math.max(0, number("statPoints", 0)),
+            gold: Math.max(0, number("gold", 0)),
+            weaponLvl: Math.max(1, number("weaponLvl", 1)),
+            armorLvl: Math.max(1, number("armorLvl", 1)),
+            amulet: value.amulet || "none",
+            ownedAmulets: Array.isArray(value.ownedAmulets) ? value.ownedAmulets : ["none"],
+            bag: { hpPotion: 0, mpPotion: 0, whetstone: 0, ...(value.bag && typeof value.bag === "object" ? value.bag : {}) },
+            atkBuffTurns: Math.max(0, number("atkBuffTurns", 0)),
+            weakTurns: Math.max(0, number("weakTurns", 0)),
+            isGuarding: Boolean(value.isGuarding),
+            kills: Math.max(0, number("kills", 0)),
+            defeatedBosses: value.defeatedBosses && typeof value.defeatedBosses === "object" ? value.defeatedBosses : {},
+            questIndex: Math.max(0, number("questIndex", 0)),
+            usedCampRest: Boolean(value.usedCampRest)
+        };
+        for (const key of ["hpPotion", "mpPotion", "whetstone"]) {
+            const count = Number(normalized.bag[key]);
+            normalized.bag[key] = Number.isFinite(count) ? Math.max(0, count) : 0;
+        }
+        return normalized;
+    }
+
+    function parseSave(raw) {
+        try {
+            return normalizeSave(JSON.parse(raw));
+        } catch (_error) {
+            return null;
+        }
+    }
+
+    Storage.prototype.getItem = function (key) {
+        const raw = originalGet.call(this, key);
+        if (this !== storage || key !== SAVE_KEY || raw === null) return raw;
+        const save = parseSave(raw);
+        if (!save) {
+            try { originalSet.call(this, CORRUPT_KEY, raw); } catch (_error) { /* storage may be full */ }
+            originalRemove.call(this, SAVE_KEY);
+            return null;
+        }
+        const migrated = JSON.stringify(save);
+        if (migrated !== raw) originalSet.call(this, SAVE_KEY, migrated);
+        return migrated;
+    };
+
+    Storage.prototype.setItem = function (key, value) {
+        if (this === storage && key === SAVE_KEY) {
+            const save = parseSave(String(value));
+            if (!save) throw new TypeError("Nie można zapisać nieprawidłowego stanu gry.");
+            originalRemove.call(this, RECOVERY_KEY);
+            return originalSet.call(this, key, JSON.stringify(save));
+        }
+        return originalSet.call(this, key, value);
+    };
+
+    Storage.prototype.removeItem = function (key) {
+        if (this === storage && key === SAVE_KEY) {
+            const raw = originalGet.call(this, SAVE_KEY);
+            if (raw && parseSave(raw)) {
+                try { originalSet.call(this, RECOVERY_KEY, raw); } catch (_error) { /* keep normal deletion behavior */ }
+            }
+        }
+        return originalRemove.call(this, key);
+    };
+
+    function recoveryButton() {
+        return document.getElementById("recover-save-btn");
+    }
+
+    function refreshRecoveryButton() {
+        const button = recoveryButton();
+        if (button) button.classList.toggle("hidden", !originalGet.call(storage, RECOVERY_KEY));
+    }
+
+    window.recoverLastSave = function () {
+        const raw = originalGet.call(storage, RECOVERY_KEY);
+        const save = raw && parseSave(raw);
+        if (!save) {
+            originalRemove.call(storage, RECOVERY_KEY);
+            refreshRecoveryButton();
+            return;
+        }
+        originalSet.call(storage, SAVE_KEY, JSON.stringify(save));
+        originalRemove.call(storage, RECOVERY_KEY);
+        document.getElementById("defeat-title-btn")?.click();
+        document.getElementById("continue-btn")?.click();
+    };
+
+    document.getElementById("recover-save-btn")?.addEventListener("click", window.recoverLastSave);
+    refreshRecoveryButton();
+})();
