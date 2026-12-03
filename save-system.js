@@ -100,6 +100,10 @@
             if (raw && parseSave(raw)) {
                 try { originalSet.call(this, RECOVERY_KEY, raw); } catch (_error) { /* keep normal deletion behavior */ }
             }
+            const result = originalRemove.call(this, key);
+            // Ekran porażki musi od razu pokazać przycisk odzyskiwania.
+            refreshRecoveryButton();
+            return result;
         }
         return originalRemove.call(this, key);
     };
