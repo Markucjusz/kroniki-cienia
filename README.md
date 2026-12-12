@@ -19,6 +19,10 @@ Gra RPG w czystym HTML5, CSS3 i JavaScript ES6. Uruchom `index.html` lokalnie lu
 - Rozwój atrybutów, kuźnia, amulety, mikstury, zadania, bestiariusz i osiągnięcia.
 - Automatyczny i ręczny zapis w `localStorage`.
 
+## Wersja 5.1.1 — etap 1.1: stabilizacja końcowa
+
+Etap 1.1 wzmacnia walidację pól zapisu (ekwipunek, amulety i pokonani bossowie), ogranicza nieprawidłowe wartości liczbowe oraz zabezpiecza odczyt i migrację przed błędem zapisu znormalizowanej kopii. Metadane bestiariusza i osiągnięć są odczytywane niezależnie od głównego zapisu; nieprawidłowe wpisy są filtrowane, a uszkodzony plik metadanych jest zachowywany diagnostycznie, jeśli przeglądarka pozwala na zapis.
+
 ## Etap 1 — stabilność zapisu i odzyskiwanie
 
 Wersja 5.1 dodaje kontrolę poprawności zapisu, uzupełnianie brakujących pól w starszych zapisach oraz kopię zapasową przy usunięciu zapisu po porażce. Na ekranie porażki można wybrać **Odzyskaj ostatni zapis**; wczytany jest ostatni poprawny zapis (najczęściej ostatnia bezpieczna chwila przed walką), a nie stan z początku lub końca przegranej bitwy. Nieprawidłowy zapis jest zachowywany w osobnym kluczu przeglądarki, a nowa postać zastępuje kopię odzyskiwania.
@@ -32,6 +36,14 @@ Zapis jest lokalny dla przeglądarki i urządzenia. Czyszczenie danych strony mo
 3. **Kampania:** rozgałęzione wybory, reputacja, nowe misje i zakończenia.
 4. **Powtarzalność:** Nowa Gra+, wyzwania i dodatkowe warianty trudności.
 5. **Jakość techniczna:** dalszy podział silnika na moduły oraz testy regresji mechanik.
+
+## Test ręczny etapu 1.1
+
+1. Wczytaj istniejącą postać z wersji 5.1 i sprawdź klasę, poziom, HP/MP, złoto, ekwipunek oraz amulet.
+2. Zapisz grę, odśwież stronę i wybierz kontynuację.
+3. Otwórz bestiariusz i osiągnięcia; sprawdź, czy dotychczasowe odkrycia są zachowane.
+4. W osobnym profilu testowym sprawdź uszkodzone metadane oraz zapis z nieznanymi identyfikatorami przedmiotów.
+5. Przetestuj odzyskiwanie po porażce i upewnij się, że nie zmienia ono prawidłowych zapisów.
 
 ## Test ręczny etapu 1
 
