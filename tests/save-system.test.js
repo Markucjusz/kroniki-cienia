@@ -108,7 +108,28 @@ test("zachowuje prawidłowy postęp postaci i znane identyfikatory", () => {
   assert.equal(saved.saveVersion, 1);
 });
 
-test("uzupełnia starsze pola i ogranicza nieprawidłowe ilości", () => {
+test("migruje starszy zapis i uzupełnia brakujące pola", () => {
+  const env = createEnvironment({
+    kroniki_cienia_v5_save: JSON.stringify({
+      className: "Mag",
+      lvl: 2,
+      hp: 50,
+      maxHp: 90
+    })
+  });
+
+  const saved = JSON.parse(env.storage.getItem("kroniki_cienia_v5_save"));
+  assert.equal(saved.classKey, "mage");
+  assert.equal(saved.className, "Mag");
+  assert.equal(saved.lvl, 2);
+  assert.equal(saved.maxHp, 90);
+  assert.equal(saved.maxMp, 85);
+  assert.deepEqual(saved.bag, { hpPotion: 0, mpPotion: 0, whetstone: 0 });
+  assert.deepEqual(saved.ownedAmulets, ["none"]);
+  assert.equal(saved.saveVersion, 1);
+});
+
+test("ogranicza nieprawidłowe ilości i wartości liczbowe", () => {
   const env = createEnvironment({
     kroniki_cienia_v5_save: JSON.stringify(validSave({
       bag: { hpPotion: 1200, mpPotion: -5, whetstone: "2.9" },
