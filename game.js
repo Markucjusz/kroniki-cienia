@@ -141,13 +141,69 @@ let currentSceneClass = "";
 let activeSubPanel = null; // 'map' | 'shop' | 'bag' | 'character' | 'event' | null
 let activeEvent = null;
 
-let metaProgress = JSON.parse(localStorage.getItem("kroniki_cienia_v5_meta")) || {
-    discoveredEnemies: {},
-    achievements: {}
-};
+const META_KEY = "kroniki_cienia_v5_meta";
+const META_CORRUPT_KEY = "kroniki_cienia_v5_meta_corrupt";
+const VALID_ENEMY_IDS = new Set([
+    ...LOCATIONS.flatMap(location => [
+        ...location.enemies.map(enemy => enemy.id),
+        ...(location.gateBoss ? [location.gateBoss.id] : [])
+    ]),
+    FINAL_BOSS.id
+]);
+const VALID_ACHIEVEMENT_IDS = new Set(ACHIEVEMENTS_LIST.map(achievement => achievement.id));
+
+function normalizeMetaProgress(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+        return { discoveredEnemies: {}, achievements: {} };
+    }
+
+    const discovered = value.discoveredEnemies && typeof value.discoveredEnemies === "object" && !Array.isArray(value.discoveredEnemies)
+        ? value.discoveredEnemies
+        : {};
+    const achievements = value.achievements && typeof value.achievements === "object" && !Array.isArray(value.achievements)
+        ? value.achievements
+        : {};
+
+    return {
+        discoveredEnemies: Object.fromEntries(
+            Object.entries(discovered).filter(([id, unlocked]) => VALID_ENEMY_IDS.has(id) && unlocked === true)
+        ),
+        achievements: Object.fromEntries(
+            Object.entries(achievements).filter(([id, unlocked]) => VALID_ACHIEVEMENT_IDS.has(id) && unlocked === true)
+        )
+    };
+}
+
+function loadMetaProgress() {
+    try {
+        const raw = localStorage.getItem(META_KEY);
+        if (!raw) return normalizeMetaProgress(null);
+        const parsed = JSON.parse(raw);
+        const normalized = normalizeMetaProgress(parsed);
+        if (JSON.stringify(parsed) !== JSON.stringify(normalized)) {
+            localStorage.setItem(META_KEY, JSON.stringify(normalized));
+        }
+        return normalized;
+    } catch (_error) {
+        try {
+            const raw = localStorage.getItem(META_KEY);
+            if (raw) localStorage.setItem(META_CORRUPT_KEY, raw);
+        } catch (_storageError) {
+            // Dane diagnostyczne są opcjonalne — gra ma nadal się uruchomić.
+        }
+        return normalizeMetaProgress(null);
+    }
+}
+
+let metaProgress = loadMetaProgress();
 
 function saveMeta() {
-    localStorage.setItem("kroniki_cienia_v5_meta", JSON.stringify(metaProgress));
+    try {
+        localStorage.setItem(META_KEY, JSON.stringify(normalizeMetaProgress(metaProgress)));
+        return true;
+    } catch (_error) {
+        return false;
+    }
 }
 
 function unlockAchievement(id) {
