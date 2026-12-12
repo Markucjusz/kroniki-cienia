@@ -241,6 +241,9 @@ function showFloatingText(text, color = "#fc8181") {
     const layer = document.getElementById("floating-layer");
     const span = document.createElement("span");
     span.className = "float-num";
+    if (/🔥|MAGIA|KULA/i.test(text)) span.classList.add("float-magic");
+    else if (/KRYT|💥|⚔️|☠️/.test(text)) span.classList.add("float-critical");
+    else if (/\+/.test(text)) span.classList.add("float-heal");
     span.style.color = color;
     span.textContent = text;
     layer.appendChild(span);
@@ -254,9 +257,9 @@ function initStaticArt() {
         document.getElementById("svg-defeat-art").innerHTML = SVG_ASSETS.defeatSkull;
         document.getElementById("svg-complete-art").innerHTML = SVG_ASSETS.completeCrown;
 
-        document.getElementById("svg-preview-warrior").innerHTML = SVG_ASSETS.warrior;
-        document.getElementById("svg-preview-mage").innerHTML = SVG_ASSETS.mage;
-        document.getElementById("svg-preview-rogue").innerHTML = SVG_ASSETS.rogue;
+        document.getElementById("svg-preview-warrior").innerHTML = (typeof KC_ART !== "undefined" ? KC_ART.portraits.warrior : SVG_ASSETS.warrior);
+        document.getElementById("svg-preview-mage").innerHTML = (typeof KC_ART !== "undefined" ? KC_ART.portraits.mage : SVG_ASSETS.mage);
+        document.getElementById("svg-preview-rogue").innerHTML = (typeof KC_ART !== "undefined" ? KC_ART.portraits.rogue : SVG_ASSETS.rogue);
     }
 
     document.querySelectorAll(".select-class-btn").forEach(btn => {
@@ -323,7 +326,7 @@ function startNewCharacter(classKey) {
 
 function enterGameView() {
     switchScreen("game");
-    document.getElementById("hero-avatar").innerHTML = SVG_ASSETS[player.classKey];
+    document.getElementById("hero-avatar").innerHTML = (typeof KC_ART !== "undefined" ? KC_ART.portraits[player.classKey] : SVG_ASSETS[player.classKey]);
     document.getElementById("hero-class-name").textContent = player.className;
 }
 
@@ -407,7 +410,7 @@ function updateUI() {
         document.getElementById("enemy-hp").textContent = currentEnemy.hp;
         document.getElementById("enemy-max-hp").textContent = currentEnemy.maxHp;
         document.getElementById("enemy-hp-bar").style.width = `${(currentEnemy.hp / currentEnemy.maxHp) * 100}%`;
-        document.getElementById("scene-svg").innerHTML = SVG_ASSETS[currentEnemy.sprite];
+        document.getElementById("scene-svg").innerHTML = (typeof KC_ART !== "undefined" && KC_ART.enemies[currentEnemy.sprite] ? KC_ART.enemies[currentEnemy.sprite] : SVG_ASSETS[currentEnemy.sprite]);
 
         // Zapowiedź kolejnego ruchu przeciwnika
         intentEl.classList.remove("hidden");
@@ -428,7 +431,8 @@ function updateUI() {
     } else {
         enemyPanelEl.classList.add("hidden");
         intentEl.classList.add("hidden");
-        document.getElementById("scene-svg").innerHTML = SVG_ASSETS.camp;
+        const sceneKey = currentSceneClass.replace("scene-", "");
+        document.getElementById("scene-svg").innerHTML = (typeof KC_ART !== "undefined" && KC_ART.locations[sceneKey] ? KC_ART.locations[sceneKey] : SVG_ASSETS.camp);
     }
 
     renderControls();
@@ -1329,7 +1333,7 @@ function openCodex(tab = "bestiary") {
             const card = document.createElement("div");
             card.className = `codex-entry ${seen ? "" : "locked"}`;
             card.innerHTML = `
-                <div class="codex-sprite">${seen ? SVG_ASSETS[en.sprite] : SVG_ASSETS.titleCrest}</div>
+                <div class="codex-sprite">${seen ? (typeof KC_ART !== "undefined" && KC_ART.enemies[en.sprite] ? KC_ART.enemies[en.sprite] : SVG_ASSETS[en.sprite]) : SVG_ASSETS.titleCrest}</div>
                 <div class="codex-info">
                     <h4>${seen ? en.name : "??? Nieznany wróg"}</h4>
                     <p>${seen ? `${en.desc} (HP: ${en.hp}, Atak: ${en.atk}, Pancerz: ${en.armor || 0})` : "Napotkaj tego przeciwnika, aby odblokować wpis."}</p>
