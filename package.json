@@ -1,0 +1,12 @@
+{
+  "name": "kroniki-cienia",
+  "version": "5.1.1",
+  "private": true,
+  "description": "Testy regresji systemu zapisów Kronik Cienia",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

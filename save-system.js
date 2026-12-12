@@ -6,6 +6,9 @@
     const CORRUPT_KEY = "kroniki_cienia_corrupt_save_v1";
     const SAVE_VERSION = 1;
     const validClasses = new Set(["warrior", "mage", "rogue"]);
+    const validAmulets = new Set(["none", "mana", "vamp", "thorns"]);
+    const validBosses = new Set(["goblin_king", "fallen_knight", "shadowlord"]);
+    const validBagItems = new Set(["hpPotion", "mpPotion", "whetstone"]);
     const storage = window.localStorage;
     const originalGet = Storage.prototype.getItem;
     const originalSet = Storage.prototype.setItem;
@@ -23,7 +26,12 @@
             mage: { hp: 90, mp: 85, atk: 11, def: 1 },
             rogue: { hp: 110, mp: 50, atk: 13, def: 2 }
         }[classKey];
-        const number = (key, fallback) => Number.isFinite(Number(value[key])) ? Number(value[key]) : fallback;
+        const number = (key, fallback, min = 0, max = 1000000) => {
+            const candidate = value[key];
+            if (candidate === null || candidate === undefined || candidate === "") return fallback;
+            const parsed = Number(candidate);
+            return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
+        };
         const maxHp = Math.max(1, number("maxHp", defaults.hp));
         const maxMp = Math.max(0, number("maxMp", defaults.mp));
         const normalized = {
@@ -44,20 +52,25 @@
             gold: Math.max(0, number("gold", 0)),
             weaponLvl: Math.max(1, number("weaponLvl", 1)),
             armorLvl: Math.max(1, number("armorLvl", 1)),
-            amulet: value.amulet || "none",
-            ownedAmulets: Array.isArray(value.ownedAmulets) ? value.ownedAmulets : ["none"],
-            bag: { hpPotion: 0, mpPotion: 0, whetstone: 0, ...(value.bag && typeof value.bag === "object" ? value.bag : {}) },
+            amulet: validAmulets.has(value.amulet) ? value.amulet : "none",
+            ownedAmulets: Array.isArray(value.ownedAmulets)
+                ? [...new Set(value.ownedAmulets.filter(id => validAmulets.has(id)))].concat("none").filter((id, index, list) => list.indexOf(id) === index)
+                : ["none"],
+            bag: { hpPotion: 0, mpPotion: 0, whetstone: 0 },
             atkBuffTurns: Math.max(0, number("atkBuffTurns", 0)),
             weakTurns: Math.max(0, number("weakTurns", 0)),
             isGuarding: Boolean(value.isGuarding),
             kills: Math.max(0, number("kills", 0)),
-            defeatedBosses: value.defeatedBosses && typeof value.defeatedBosses === "object" ? value.defeatedBosses : {},
+            defeatedBosses: value.defeatedBosses && typeof value.defeatedBosses === "object" && !Array.isArray(value.defeatedBosses)
+                ? Object.fromEntries(Object.entries(value.defeatedBosses).filter(([id, defeated]) => validBosses.has(id) && defeated === true))
+                : {},
             questIndex: Math.max(0, number("questIndex", 0)),
             usedCampRest: Boolean(value.usedCampRest)
         };
-        for (const key of ["hpPotion", "mpPotion", "whetstone"]) {
-            const count = Number(normalized.bag[key]);
-            normalized.bag[key] = Number.isFinite(count) ? Math.max(0, count) : 0;
+        const bag = value.bag && typeof value.bag === "object" && !Array.isArray(value.bag) ? value.bag : {};
+        for (const key of validBagItems) {
+            const count = Number(bag[key]);
+            normalized.bag[key] = Number.isFinite(count) ? Math.min(999, Math.max(0, Math.floor(count))) : 0;
         }
         return normalized;
     }
@@ -80,7 +93,9 @@
             return null;
         }
         const migrated = JSON.stringify(save);
-        if (migrated !== raw) originalSet.call(this, SAVE_KEY, migrated);
+        if (migrated !== raw) {
+            try { originalSet.call(this, SAVE_KEY, migrated); } catch (_error) { /* odczyt nadal zwraca poprawny stan */ }
+        }
         return migrated;
     };
 
