@@ -25,7 +25,7 @@ Etap 1.1 wzmacnia walidację pól zapisu (ekwipunek, amulety i pokonani bossowie
 
 ## Etap 1 — stabilność zapisu i odzyskiwanie
 
-Wersja 5.1 dodaje kontrolę poprawności zapisu, uzupełnianie brakujących pól w starszych zapisach oraz kopię zapasową przy usunięciu zapisu po porażce. Na ekranie porażki można wybrać **Odzyskaj ostatni zapis**; wczytany jest ostatni poprawny zapis (najczęściej ostatnia bezpieczna chwila przed walką), a nie stan z początku lub końca przegranej bitwy. Nieprawidłowy zapis jest zachowywany w osobnym kluczu przeglądarki, a nowa postać zastępuje kopię odzyskiwania.
+Wersja 5.1.1 rozwija kontrolę poprawności zapisu, uzupełnianie brakujących pól w starszych zapisach oraz kopię zapasową przy usunięciu zapisu po porażce. Na ekranie porażki można wybrać **Odzyskaj ostatni zapis**; wczytany jest ostatni poprawny zapis (najczęściej ostatnia bezpieczna chwila przed walką), a nie stan z początku lub końca przegranej bitwy. Nieprawidłowy zapis jest zachowywany w osobnym kluczu przeglądarki, a nowa postać zastępuje kopię odzyskiwania.
 
 Zapis jest lokalny dla przeglądarki i urządzenia. Czyszczenie danych strony może go usunąć; eksport/import zapisu i synchronizacja między urządzeniami pozostają przyszłym zadaniem.
 
