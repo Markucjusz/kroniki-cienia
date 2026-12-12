@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0d0f13">
     <title>Kroniki Cienia — Turowa Gra RPG</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="character-variants.css">
   <script data-goatcounter="https://markucjusz.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -25,6 +26,11 @@
     </section>
     <section id="class-selection" class="class-selection hidden">
         <h2>Wybierz swoją klasę postaci</h2><p class="class-intro">Każda klasa posiada unikalne statystyki i zdolność bojową.</p>
+        <div class="gender-selector" role="group" aria-label="Wybierz wariant postaci">
+            <span class="gender-selector-label">Wariant bohatera:</span>
+            <button type="button" class="gender-option is-selected" data-gender="male" aria-pressed="true">♂ Męski</button>
+            <button type="button" class="gender-option" data-gender="female" aria-pressed="false">♀ Żeński</button>
+        </div>
         <div class="class-grid">
             <article class="class-card"><div class="svg-wrapper" id="svg-preview-warrior"></div><h3>Wojownik</h3><p class="class-desc">Wytrzymały obrońca ogłuszający przeciwników.</p><ul class="class-stats"><li>❤️ HP: 140 | 💧 MP: 30</li><li>⚔️ Atak: 14 | 🛡️ Obrona: 4</li><li>✨ Grzmot Tarczy</li></ul><button class="btn-primary select-class-btn" data-class="warrior">Wybierz Wojownika</button></article>
             <article class="class-card"><div class="svg-wrapper" id="svg-preview-mage"></div><h3>Mag</h3><p class="class-desc">Magia ognia przebija pancerz i podpala wrogów.</p><ul class="class-stats"><li>❤️ HP: 90 | 💧 MP: 85</li><li>⚔️ Atak: 11 | 🛡️ Obrona: 1</li><li>✨ Kula Ognia</li></ul><button class="btn-action select-class-btn" data-class="mage">Wybierz Maga</button></article>
