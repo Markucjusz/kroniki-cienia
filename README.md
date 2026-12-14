@@ -2,14 +2,25 @@
 
 Gra RPG w czystym HTML5, CSS3 i JavaScript ES6. Uruchom `index.html` lokalnie lub odwiedź [wersję online](https://markucjusz.github.io/kroniki-cienia/).
 
+## Aktualny status — wersja 5.1.1 + etap oprawy 1.1.5
+
+- **(DEPLOYED)** Etap 1.1.5 — odświeżenie oprawy graficznej: lokalne ilustracje SVG bohaterów, przeciwników, bossów i lokacji, ulepszony interfejs oraz efekty wizualne.
+- **(VERIFIED)** Użytkownik potwierdził poprawne działanie publicznej gry po wdrożeniu.
+- **(VERIFIED)** Testy regresji zapisów dla wdrażanego commita zakończyły się sukcesem.
+- **(IN PROGRESS)** Przygotowanie docelowych ilustracji malarskich (painted dark fantasy), rozpoczynając od Wojownika — Strażnika Popiołów.
+- **(PLANNED)** Warianty męskie i żeńskie wszystkich trzech klas, osobne portrety twarzy oraz dalsza integracja zestawu painted.
+- Animacje postaci pozostają na późniejszym etapie.
+
 ## Pliki
 
 - `index.html` — interfejs gry.
-- `style.css` — wygląd, animacje i układ responsywny.
-- `svg-assets.js` — grafiki wektorowe klas, potworów i lokacji.
+- `style.css` i `combat-visual-refresh.css` — wygląd, efekty i układ responsywny.
+- `svg-assets.js` — bazowe grafiki wektorowe i zasoby zastępcze.
+- `art-assets.js` — lokalne ilustracje SVG używane w odświeżonej oprawie.
 - `sound.js` — efekty dźwiękowe Web Audio API.
 - `save-system.js` — walidacja, migracja i odzyskiwanie lokalnych zapisów.
 - `game.js` — walka, eksploracja, zadania, postęp i ekwipunek.
+- `docs/character-art-roadmap.md` — zatwierdzony plan dalszych prac ilustracyjnych.
 
 ## Mechaniki
 
@@ -31,7 +42,7 @@ Zapis jest lokalny dla przeglądarki i urządzenia. Czyszczenie danych strony mo
 
 ## Plan dalszych etapów
 
-1. **Stabilność i UX (bieżący):** walidacja/migracja zapisów, odzyskiwanie po porażce, podstawowe usprawnienia dostępności.
+1. **Oprawa graficzna (bieżący):** wdrożone SVG, następnie docelowe ilustracje painted dla wszystkich klas.
 2. **Mechanika:** drzewka umiejętności, różnorodny ekwipunek, odporności przeciwników i bogatsze wydarzenia.
 3. **Kampania:** rozgałęzione wybory, reputacja, nowe misje i zakończenia.
 4. **Powtarzalność:** Nowa Gra+, wyzwania i dodatkowe warianty trudności.
