@@ -58,5 +58,53 @@
     <div class="app-meta-footer">Kroniki Cienia • wersja 5.1.1</div>
 </div>
 <script src="sound.js"></script><script src="svg-assets.js"></script><script src="save-system.js"></script><script src="art-assets.js"></script><script src="game.js"></script>
+
+<script>
+(() => {
+    const allowedParentOrigins = [
+        "https://markucjusz.github.io"
+    ];
+    if (window.parent === window) return;
+
+    let scheduled = false;
+    const reportHeight = () => {
+        scheduled = false;
+        const root = document.documentElement;
+        const body = document.body;
+        const height = Math.ceil(Math.max(
+            root.scrollHeight,
+            root.offsetHeight,
+            body.scrollHeight,
+            body.offsetHeight,
+            body.getBoundingClientRect().height
+        ));
+        window.parent.postMessage({
+            type: "kroniki-cienia:content-height",
+            height
+        }, allowedParentOrigins[0]);
+    };
+    const scheduleReport = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(reportHeight);
+    };
+
+    window.addEventListener("load", scheduleReport);
+    window.addEventListener("resize", scheduleReport);
+    const observer = new MutationObserver(scheduleReport);
+    observer.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        characterData: true
+    });
+    if ("ResizeObserver" in window) {
+        const resizeObserver = new ResizeObserver(scheduleReport);
+        resizeObserver.observe(document.body);
+    }
+    scheduleReport();
+})();
+</script>
+
 </body>
 </html>
