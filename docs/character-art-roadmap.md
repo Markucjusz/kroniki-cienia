@@ -1,5 +1,12 @@
 # Kroniki Cienia — plan systemu ilustracji postaci
 
+## Status prac — 2026-12-14
+
+- **Wdrożone:** etap 1.1.5 — lokalne ilustracje SVG bohaterów, przeciwników, bossów i lokacji; odświeżony interfejs i efekty walki.
+- **Potwierdzone:** publiczna gra działa poprawnie po wdrożeniu.
+- **Następny etap:** docelowe ilustracje malarskie (painted dark fantasy), zaczynając od Wojownika — Strażnika Popiołów.
+- **Nie rozpoczęto publikacji assetów painted:** dotychczasowe materiały koncepcyjne nie są automatycznie zasobami produkcyjnymi.
+
 ## Decyzje zatwierdzone
 
 - Kierunek artystyczny: **painted dark fantasy** — malarskie, szczegółowe ilustracje.
@@ -11,11 +18,11 @@
 
 ## Kolejność realizacji
 
-### 1. Zamknięcie wzorca artystycznego Wojownika
+### 1. Zamknięcie wzorca artystycznego Wojownika — następny etap
 
 Przygotować zestaw produkcyjny:
-- pełna sylwetka w wysokiej rozdzielczości;
-- portret twarzy;
+- pełna sylwetka w wysokiej rozdzielczości dla wariantu męskiego i żeńskiego;
+- osobny portret twarzy dla każdego wariantu;
 - kadr do karty wyboru klasy;
 - prawdziwa przezroczystość alfa, bez szachownicy zapisanej w pikselach;
 - wersja zoptymalizowana do użycia w grze oraz oryginał źródłowy.
@@ -33,7 +40,7 @@ Każdy wariant otrzymuje własny portret i pełną sylwetkę. Zachować czytelne
 
 ### 3. Przeciwnicy i bossowie
 
-Odświeżyć ilustracje najważniejszych przeciwników i bossów w tym samym stylu. Zachować ich rozpoznawalność i istniejące identyfikatory używane przez grę oraz bestiariusz.
+Po ukończeniu postaci grywalnych można odświeżyć ilustracje najważniejszych przeciwników i bossów w tym samym stylu. Zachować ich rozpoznawalność i istniejące identyfikatory używane przez grę oraz bestiariusz.
 
 ### 4. Integracja z interfejsem
 
