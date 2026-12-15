@@ -67,3 +67,7 @@ Zapis jest lokalny dla przeglądarki i urządzenia. Czyszczenie danych strony mo
 ## Uruchomienie
 
 Projekt nie wymaga procesu budowania ani zależności zewnętrznych. Otwórz `index.html` w nowoczesnej przeglądarce; dla spójnego działania można użyć lokalnego serwera statycznego.
+
+## Portfolio autora
+
+Więcej aplikacji i projektów: [Project Lab — portfolio projektów](https://markucjusz.github.io/Project-Hub/).
