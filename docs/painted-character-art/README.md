@@ -14,11 +14,11 @@ Nothing from this branch is merged into `main` until the complete asset set is f
 
 | Class | Variant | Full-body illustration | Face portrait | Status |
 |---|---|---|---|---|
-| Warrior — Ashen Guardian | Male | Existing generated PNG, RGBA verified | Existing generated PNG, RGBA verified | Ready for staging |
-| Warrior — Ashen Guardian | Female | Existing generated PNG, RGBA verified | Existing generated PNG, RGBA verified | Ready for staging |
-| Mage | Male | First attempt rejected: RGB / no alpha | Pending | Needs regeneration |
-| Mage | Female | Generated PNG, RGBA verified | Pending | Full-body ready; portrait pending |
-| Shadow Hunter | Male | Pending | Pending | Not started |
+| Warrior — Ashen Guardian | Male | Existing generated PNG, RGBA verified | Existing generated PNG, RGBA verified | Visually accepted; binary staging pending |
+| Warrior — Ashen Guardian | Female | Existing generated PNG, RGBA verified | Existing generated PNG, RGBA verified | Visually accepted; binary staging pending |
+| Mage | Male | Generated PNG, RGBA verified | Generated PNG, RGBA verified | Visually accepted; binary staging pending |
+| Mage | Female | Generated PNG, RGBA verified | Generated PNG, RGBA verified | Visually accepted; binary staging pending |
+| Shadow Hunter | Male | Generated PNG, RGBA verified | Generated PNG, RGBA verified | Visually accepted; binary staging pending |
 | Shadow Hunter | Female | Pending | Pending | Not started |
 
 ## Production validation
@@ -37,4 +37,6 @@ For each asset, verify:
 - Do not merge any pull request without the user's explicit approval.
 
 ## Current staging note
-The generated files are present in the working conversation environment, but binary image upload to this repository has not yet been completed. Do not mark an asset as committed until its actual file is present on this branch and verified from GitHub.
+The male and female Mage sets and the male Shadow Hunter set have been generated, visually reviewed, and checked for genuine RGBA transparency. The Warrior reference assets were previously verified and accepted. The female Shadow Hunter set remains to be created.
+
+**Important:** The PNG binaries have not yet been uploaded to this repository. The available GitHub connection can create text files and Git blobs, but it does not provide a direct local-file upload operation. Do not mark any image as committed until its actual PNG file is present on this branch and verified from GitHub.
